@@ -1,0 +1,365 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+/* ─── Page wrapper ─────────────────────────────────────── */
+body, #root {
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+}
+
+.pg {
+  min-height: 100vh;
+  display: flex;
+  align-items: stretch;
+  font-family: 'Inter', sans-serif;
+  background: #f0f4fb;
+  overflow: hidden;
+}
+
+/* ─── Left brand panel ──────────────────────────────────── */
+.pg-left {
+  width: 42%;
+  background: linear-gradient(160deg, #0B2D78 0%, #1547B8 60%, #1e5fd4 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 28px;
+  position: relative;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.pg-left::before {
+  content: '';
+  position: absolute;
+  width: 260px;
+  height: 260px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.05);
+  top: -60px;
+  right: -80px;
+  pointer-events: none;
+}
+
+.pg-left::after {
+  content: '';
+  position: absolute;
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.04);
+  bottom: -40px;
+  left: -50px;
+  pointer-events: none;
+}
+
+/* Logo */
+.brand-logo-img {
+  width: 160px;
+  max-width: 80%;
+  height: auto;
+  object-fit: contain;
+  filter: brightness(0) invert(1);
+  margin-bottom: 20px;
+  position: relative;
+  z-index: 1;
+}
+
+.brand-product {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 22px;
+  font-weight: 800;
+  color: #fff;
+  text-align: center;
+  line-height: 1.2;
+  margin-bottom: 14px;
+  position: relative;
+  z-index: 1;
+}
+
+.brand-product em {
+  font-style: normal;
+  color: #7EB3FF;
+}
+
+.brand-desc {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.5);
+  text-align: center;
+  line-height: 1.6;
+  position: relative;
+  z-index: 1;
+  max-width: 200px;
+  margin-bottom: 0;
+}
+
+.brand-divider {
+  width: 40px;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 2px;
+  margin: 18px auto;
+}
+
+.brand-pills {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  position: relative;
+  z-index: 1;
+  width: 100%;
+}
+
+.brand-pill {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  border-radius: 8px;
+  padding: 8px 12px;
+}
+
+.pill-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #7EB3FF;
+  flex-shrink: 0;
+}
+
+.pill-text {
+  font-size: 11.5px;
+  color: rgba(255, 255, 255, 0.65);
+  font-weight: 400;
+}
+
+/* ─── Right form panel ──────────────────────────────────── */
+.pg-right {
+  flex: 1;
+  background: #fff;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 44px 48px;
+  overflow-y: auto;
+}
+
+.form-eyebrow {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  color: #1547B8;
+  margin-bottom: 8px;
+}
+
+.form-heading {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 24px;
+  font-weight: 800;
+  color: #0B1F4A;
+  margin-bottom: 6px;
+  letter-spacing: -0.3px;
+}
+
+.form-sub {
+  font-size: 13px;
+  color: #6B7A99;
+  margin-bottom: 28px;
+}
+
+/* ─── Toggle ────────────────────────────────────────────── */
+.toggle-row {
+  display: flex;
+  background: #F0F4FB;
+  border-radius: 8px;
+  padding: 3px;
+  margin-bottom: 22px;
+  gap: 3px;
+}
+
+.toggle-btn {
+  flex: 1;
+  font-family: 'Inter', sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  color: #6B7A99;
+  background: transparent;
+  border: none;
+  border-radius: 6px;
+  padding: 8px 0;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.toggle-btn.on {
+  background: #fff;
+  color: #0B2D78;
+  font-weight: 600;
+  box-shadow: 0 1px 4px rgba(11, 45, 120, 0.12);
+}
+
+.toggle-btn:hover:not(.on) {
+  color: #0B2D78;
+}
+
+/* ─── Form fields ───────────────────────────────────────── */
+.f-group {
+  margin-bottom: 16px;
+}
+
+.f-label {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.4px;
+  color: #374151;
+  margin-bottom: 6px;
+}
+
+.f-input {
+  width: 100%;
+  font-family: 'Inter', sans-serif;
+  font-size: 14px;
+  color: #111827;
+  background: #F8FAFF;
+  border: 1.5px solid #E2E8F4;
+  border-radius: 8px;
+  padding: 11px 14px;
+  outline: none;
+  transition: all 0.2s;
+  box-sizing: border-box;
+}
+
+.f-input:focus {
+  border-color: #1547B8;
+  background: #fff;
+  box-shadow: 0 0 0 3px rgba(21, 71, 184, 0.10);
+}
+
+.f-input::placeholder {
+  color: #C0C9DC;
+}
+
+/* ─── Error message ─────────────────────────────────────── */
+.login-error {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #fff5f5;
+  border: 1.5px solid #fed7d7;
+  color: #e53e3e;
+  padding: 10px 14px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 500;
+  margin-bottom: 14px;
+  animation: shake 0.35s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
+
+.login-error::before {
+  content: '⚠';
+  flex-shrink: 0;
+}
+
+@keyframes shake {
+  10%, 90%  { transform: translateX(-2px); }
+  20%, 80%  { transform: translateX(4px); }
+  30%, 50%, 70% { transform: translateX(-5px); }
+  40%, 60%  { transform: translateX(5px); }
+}
+
+/* ─── Submit button ─────────────────────────────────────── */
+.submit-btn {
+  width: 100%;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 14.5px;
+  font-weight: 700;
+  color: #fff;
+  background: linear-gradient(135deg, #0B2D78 0%, #1547B8 100%);
+  border: none;
+  border-radius: 8px;
+  padding: 13px 20px;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(11, 45, 120, 0.28);
+  transition: all 0.2s;
+  letter-spacing: 0.2px;
+  margin-top: 4px;
+  position: relative;
+  overflow: hidden;
+}
+
+.submit-btn::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.15), transparent);
+  transition: left 0.45s ease;
+}
+
+.submit-btn:hover::after {
+  left: 160%;
+}
+
+.submit-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(11, 45, 120, 0.35);
+}
+
+.submit-btn:active {
+  transform: translateY(0);
+  box-shadow: 0 2px 8px rgba(11, 45, 120, 0.25);
+}
+
+.submit-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* ─── Footer note ───────────────────────────────────────── */
+.footer-note {
+  text-align: center;
+  font-size: 11.5px;
+  color: #9CAABF;
+  margin-top: 20px;
+}
+
+.footer-note a {
+  color: #1547B8;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+/* ─── Responsive ────────────────────────────────────────── */
+@media (max-width: 768px) {
+  .pg {
+    flex-direction: column;
+  }
+
+  .pg-left {
+    width: 100%;
+    padding: 40px 24px;
+    min-height: 200px;
+  }
+
+  .pg-right {
+    padding: 36px 28px;
+    justify-content: flex-start;
+  }
+}
+
+@media (max-width: 480px) {
+  .pg-right {
+    padding: 28px 20px;
+  }
+
+  .form-heading {
+    font-size: 20px;
+  }
+}

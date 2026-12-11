@@ -1,0 +1,9 @@
+node_modules/
+dist/
+release/
+electron-app/resources/bin/
+electron-app/resources/server.config.json
+*.log
+.env
+.env.*
+!.env.example

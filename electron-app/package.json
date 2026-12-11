@@ -1,0 +1,100 @@
+{
+  "name": "al-video-converter",
+  "productName": "AL Video Converter",
+  "version": "1.0.0",
+  "description": "AL VoiceBridge desktop application: local transcription and media processing, cloud translation and voice.",
+  "author": "Ashok Leyland",
+  "main": "electron/main.cjs",
+  "scripts": {
+    "dev:ui": "vite",
+    "build:ui": "vite build",
+    "fetch:bin": "node scripts/fetch-binaries.mjs",
+    "start": "npm run build:ui && node scripts/run-electron.cjs",
+    "dist": "npm run build:ui && npm run fetch:bin && npm run config:server && electron-builder --win",
+    "dist:dir": "npm run build:ui && npm run fetch:bin && npm run config:server && electron-builder --win dir",
+    "config:server": "node scripts/write-server-config.mjs"
+  },
+  "dependencies": {
+    "express": "^5.2.1",
+    "fluent-ffmpeg": "^2.1.3",
+    "jsonwebtoken": "^9.0.3",
+    "multer": "^2.0.2",
+    "srt-parser-2": "^1.2.3"
+  },
+  "devDependencies": {
+    "@types/react": "^19.2.5",
+    "@types/react-dom": "^19.2.3",
+    "@vitejs/plugin-react": "^5.1.1",
+    "electron": "^44.4.3",
+    "electron-builder": "^26.15.3",
+    "eslint": "^9.39.1",
+    "@eslint/js": "^9.39.1",
+    "eslint-plugin-react-hooks": "^7.0.1",
+    "eslint-plugin-react-refresh": "^0.4.24",
+    "ffmpeg-static": "^5.3.0",
+    "ffprobe-static": "^3.1.0",
+    "globals": "^16.5.0",
+    "lucide-react": "^0.561.0",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "react-draggable": "^4.5.0",
+    "react-router-dom": "^7.11.0",
+    "vite": "^7.2.4"
+  },
+  "build": {
+    "appId": "com.ashokleyland.alvoicebridge",
+    "productName": "AL Video Converter",
+    "directories": {
+      "output": "release",
+      "buildResources": "build"
+    },
+    "files": [
+      "electron/**",
+      "local-backend/**",
+      "dist/**",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "resources/bin",
+        "to": "bin"
+      },
+      {
+        "from": "resources/server.config.json",
+        "to": "server.config.json"
+      }
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "zip",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.ico",
+      "artifactName": "${productName}-${version}-win.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "artifactName": "${productName}-Setup-${version}.${ext}"
+    },
+    "electronFuses": {
+      "runAsNode": false,
+      "enableNodeOptionsEnvironmentVariable": false,
+      "enableNodeCliInspectArguments": false,
+      "enableCookieEncryption": true,
+      "onlyLoadAppFromAsar": true,
+      "grantFileProtocolExtraPrivileges": false
+    }
+  }
+}
