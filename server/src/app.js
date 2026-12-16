@@ -3,6 +3,7 @@ import cors from 'cors';
 import helmet from 'helmet';
 import { env } from './config/env.js';
 import routes from './routes/index.js';
+import adminRoutes from './routes/admin.routes.js';
 
 const app = express();
 
@@ -19,6 +20,10 @@ if (env.corsOrigins.length > 0) {
 app.use(express.json({ limit: '256kb' }));
 
 app.use('/api', routes);
+
+// Simple admin page (Basic Auth, see middlewares/admin.middleware.js) for
+// creating user accounts — there is no public self-service registration.
+app.use('/admin', adminRoutes);
 
 app.use((req, res) => res.status(404).json({ error: 'Not found' }));
 

@@ -44,6 +44,13 @@ export const env = {
   jwtSecret: required('JWT_SECRET'),
   jwtExpiresIn: required('JWT_EXPIRES_IN'),
 
+  // Separate, fixed credential for the /admin "create user" page — not a
+  // regular user account, so account creation never depends on one existing.
+  admin: {
+    username: required('ADMIN_USERNAME'),
+    passwordHash: required('ADMIN_PASSWORD_HASH'),
+  },
+
   ollama: {
     host: required('OLLAMA_HOST'),
     port: positiveInt('OLLAMA_PORT'),
@@ -64,6 +71,9 @@ if (env.jwtSecret && env.jwtSecret.length < 32) {
 }
 if (env.allowedEmailDomains.length === 0) {
   problems.push('ALLOWED_EMAIL_DOMAINS is not set (use "*" to allow any domain)');
+}
+if (env.admin.passwordHash && !/^\$2[aby]\$/.test(env.admin.passwordHash)) {
+  problems.push('ADMIN_PASSWORD_HASH must be a bcrypt hash, not a plaintext password (see .env.example)');
 }
 
 if (problems.length > 0) {

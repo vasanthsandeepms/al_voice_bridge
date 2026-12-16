@@ -5,7 +5,6 @@ import logo from '../assets/image.png';
 const API_URL = import.meta.env.VITE_API_BASE_URL || window.location.origin;
 
 function Login({ onLogin }) {
-    const [isRegistering, setIsRegistering] = useState(false);
     const [error, setError] = useState('');
     const [loading, setLoading] = useState(false);
 
@@ -37,10 +36,10 @@ function Login({ onLogin }) {
             return;
         }
 
-        const endpoint = isRegistering ? 'register' : 'login';
-
         try {
-            const res = await fetch(`${API_URL}/api/auth/${endpoint}`, {
+            // Accounts are created by an administrator, not self-service — this
+            // app only ever signs in.
+            const res = await fetch(`${API_URL}/api/auth/login`, {
                 method: 'POST',
                 credentials: 'include',
                 headers: {
@@ -103,23 +102,6 @@ function Login({ onLogin }) {
                 <div className="form-heading">Welcome back</div>
                 <div className="form-sub">Sign in to your AL-VoiceBridge account</div>
 
-                <div className="toggle-row">
-                    <button
-                        type="button"
-                        className={`toggle-btn${!isRegistering ? ' on' : ''}`}
-                        onClick={() => { setIsRegistering(false); setError(''); }}
-                    >
-                        Sign In
-                    </button>
-                    <button
-                        type="button"
-                        className={`toggle-btn${isRegistering ? ' on' : ''}`}
-                        onClick={() => { setIsRegistering(true); setError(''); }}
-                    >
-                        Register
-                    </button>
-                </div>
-
                 <form onSubmit={handleSubmit}>
                     <div className="f-group">
                         <label className="f-label" htmlFor="email">Email Address</label>
@@ -145,7 +127,7 @@ function Login({ onLogin }) {
                             name="password"
                             ref={passwordRef}
                             defaultValue=""
-                            autoComplete={isRegistering ? 'new-password' : 'current-password'}
+                            autoComplete="current-password"
                             placeholder="••••••••"
                             required
                         />
@@ -160,7 +142,7 @@ function Login({ onLogin }) {
                         className="submit-btn"
                         disabled={loading}
                     >
-                        {loading ? 'Processing…' : isRegistering ? 'Create Account' : 'Sign In to Portal'}
+                        {loading ? 'Processing…' : 'Sign In to Portal'}
                     </button>
                 </form>
 

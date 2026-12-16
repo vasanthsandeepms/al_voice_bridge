@@ -1,9 +1,9 @@
 import { Router } from 'express';
-import { registerUser, loginUser } from '../controllers/auth.controller.js';
+import { loginUser } from '../controllers/auth.controller.js';
 
 const router = Router();
 
-router.post('/register', registerUser);
+// No public /register — accounts are created by an administrator via /admin.
 router.post('/login', loginUser);
 
 export default router;
